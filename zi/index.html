@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Quieres ser mi novia?</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ff9a9e, #fad0c4 40%, #fbc2eb 100%);
+      color: #4c1d95;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .decoration {
+      position: absolute;
+      width: 120px;
+      height: auto;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .decoration.left {
+      left: 5%;
+      top: 50%;
+      transform: translateY(-50%) rotate(-10deg);
+    }
+
+    .decoration.right {
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%) rotate(10deg);
+    }
+
+    .decoration.top-left {
+      left: 10%;
+      top: 10%;
+      transform: rotate(-15deg);
+    }
+
+    .decoration.top-right {
+      right: 10%;
+      top: 10%;
+      transform: rotate(15deg);
+    }
+
+    .decoration.bottom-left {
+      left: 15%;
+      bottom: 10%;
+      transform: rotate(-20deg);
+    }
+
+    .decoration.bottom-right {
+      right: 15%;
+      bottom: 10%;
+      transform: rotate(20deg);
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ffe4e1, #ffb6c1);
+      border: 3px solid #ff69b4;
+      box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
+      max-width: 700px;
+      width: 90%;
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 5vw, 6rem);
+      margin: 0 0 30px;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      font-style: italic;
+      color: #8b0000;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      min-width: 150px;
+      padding: 18px 28px;
+      border: none;
+      border-radius: 999px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      box-shadow: 0 16px 30px rgba(124, 58, 237, 0.18);
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      color: white;
+    }
+
+    .no {
+      background: linear-gradient(135deg, #f97316, #facc15);
+      color: #1f2937;
+    }
+
+    .note {
+      margin-top: 20px;
+      font-size: 1rem;
+      color: #ff69b4;
+    }
+
+    .message {
+      margin-top: 24px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #b91c1c;
+      min-height: 2.2em;
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 24px;
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 10vw, 4rem);
+      }
+
+      button {
+        min-width: 130px;
+        padding: 16px 22px;
+        font-size: 1.1rem;
+      }
+
+      .decoration {
+        width: 90px;
+      }
+
+      .decoration.left,
+      .decoration.right {
+        display: none;
+      }
+
+      .decoration.top-left,
+      .decoration.top-right,
+      .decoration.bottom-left,
+      .decoration.bottom-right {
+        opacity: 0.5;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>¿Quieres ser mi novia?</h1>
+    <div class="buttons">
+      <button id="yesButton" class="yes">Sí</button>
+      <button id="noButton" class="no">No</button>
+    </div>
+    <p class="note">Ola</p>
+    <p id="finalMessage" class="message"></p>
+    <audio id="celebrationAudio" src="yei.mp3"></audio>
+  </div>
+
+  <img class="decoration left" src="pibbleizquierdo.webp" alt="Decoración izquierda">
+  <img class="decoration right" src="imagen pibble.jpg" alt="Decoración derecha">
+  <img class="decoration top-left" src="pibble 2.jpg" alt="Decoración arriba izquierda">
+  <img class="decoration top-right" src="pibble 3.jpg" alt="Decoración arriba derecha">
+  <img class="decoration bottom-left" src="pibble 4.jpg" alt="Decoración abajo izquierda">
+  <img class="decoration bottom-right" src="pibble 5.jpg" alt="Decoración abajo derecha">
+
+  <script>
+    const yesButton = document.getElementById('yesButton');
+    const noButton = document.getElementById('noButton');
+    const celebrationAudio = document.getElementById('celebrationAudio');
+
+    let attempts = 0;
+    let yesSize = 1;
+    let noXOffset = 0;
+    let noYOffset = 0;
+
+    noButton.addEventListener('click', () => {
+      attempts++;
+      yesSize += 0.12;
+      yesButton.style.transform = `scale(${yesSize})`;
+
+      noXOffset += (Math.random() - 0.5) * 220; // Movimiento aleatorio acumulativo en X (más lejos)
+      noYOffset += (Math.random() - 0.5) * 220; // Movimiento aleatorio acumulativo en Y (más lejos)
+      noButton.style.transform = `translate(${noXOffset}px, ${noYOffset}px)`;
+    });
+
+    yesButton.addEventListener('click', () => {
+      // Cambia el texto de este mensaje directamente aquí:
+      const mensaje = 'Ahora eres mi mobia';
+      const finalMessage = document.getElementById('finalMessage');
+      if (finalMessage) {
+        finalMessage.textContent = mensaje;
+      }
+      if (celebrationAudio) {
+        celebrationAudio.currentTime = 0;
+        celebrationAudio.play().catch(() => {
+          console.log('No se pudo reproducir el audio automáticamente.');
+        });
+      }
+    });
+    
+  </script>
+</body>
+</html>
